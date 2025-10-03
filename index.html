@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Muhammad Real Nuranri — Profil</title>
+  <style>
+    :root{
+      --bg1:#0f1724;
+      --bg2:#122238;
+      --accent:#ff9d1c;
+      --card: rgba(255,255,255,0.04);
+      --glass: rgba(255,255,255,0.03);
+      --text:#e6eef8;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* NAV */
+    .nav {
+      position:fixed;
+      top:12px;
+      right:18px;
+      z-index:80;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .nav a{
+      color:var(--text);
+      text-decoration:none;
+      font-weight:600;
+      padding:8px 12px;
+      border-radius:999px;
+      background:transparent;
+      transition:all .22s ease;
+      backdrop-filter: blur(6px);
+    }
+    .nav a:hover{ transform:translateY(-3px); box-shadow:0 6px 18px rgba(0,0,0,0.5) }
+
+    /* HEADER / HERO */
+    header.hero{
+      min-height:56vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px 20px;
+    }
+    .hero-inner{
+      width:100%;
+      max-width:1100px;
+      display:grid;
+      grid-template-columns: 340px 1fr;
+      gap:28px;
+      align-items:center;
+    }
+    .profile {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      padding:20px;
+      border-radius:14px;
+      text-align:center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .profile img{
+      width:260px;
+      height:340px;
+      object-fit:cover;
+      border-radius:8px;
+      border:4px solid rgba(255,255,255,0.06);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    }
+    .tag {
+      margin-top:14px;
+      font-size:14px;
+      color: #cfe7ff;
+      opacity:0.9;
+    }
+
+    .bio {
+      padding:18px 8px;
+    }
+    .bio h1{
+      margin:0 0 8px 0;
+      font-size:2.05rem;
+      letter-spacing: -0.6px;
+    }
+    .bio .sub {
+      color:#d6e9ff;
+      margin-bottom:12px;
+      font-weight:600;
+    }
+    .motto {
+      display:inline-block;
+      margin-top:12px;
+      padding:8px 14px;
+      background: linear-gradient(90deg, rgba(255,157,28,0.12), rgba(255,157,28,0.08));
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.95rem;
+    }
+
+    /* MAIN SECTIONS */
+    main{
+      max-width:1100px;
+      margin: 28px auto;
+      padding: 0 20px 80px;
+    }
+    .card{
+      background:var(--card);
+      padding:18px;
+      border-radius:12px;
+      margin-bottom:20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+      border:1px solid rgba(255,255,255,0.02);
+      transform-origin: center;
+      animation:fadeUp .5s ease both;
+    }
+    @keyframes fadeUp { from{opacity:0; transform: translateY(10px)} to{opacity:1; transform:none} }
+
+    h2 {
+      margin:0 0 12px 0;
+      color:var(--accent);
+      padding-left:12px;
+      position:relative;
+      font-size:1.2rem;
+    }
+    h2::before{
+      content:'';
+      position:absolute;
+      left:0; top:6px;
+      width:6px; height:6px;
+      background:var(--accent);
+      border-radius:2px;
+    }
+
+    p.lead { color:#cfe7ff; margin:0 0 12px 0; line-height:1.6 }
+
+    /* EXPERIENCE TIMELINE */
+    .timeline { display:flex; flex-direction:column; gap:14px; }
+    .job{
+      display:grid;
+      grid-template-columns:1fr 120px;
+      gap:16px;
+      align-items:start;
+    }
+    .job .meta { color:#a9c6e8; font-size:0.9rem; text-align:right }
+    .job h3{ margin:0; font-size:1.02rem }
+    .job p{ margin:8px 0 0 0; color:#dbefff; font-size:0.96rem }
+
+    /* SKILLS */
+    .skills{ display:flex; flex-wrap:wrap; gap:10px; margin-top:8px }
+    .skill {
+      background:var(--glass);
+      color:var(--text);
+      padding:10px 14px;
+      border-radius:14px;
+      font-weight:600;
+      backdrop-filter: blur(6px);
+      border:1px solid rgba(255,255,255,0.03)
+    }
+    .skill.small{ font-size:0.86rem; padding:8px 12px; }
+
+    /* ORG / PRESTASI */
+    .list-inline{ display:flex; flex-wrap:wrap; gap:10px }
+    .pill { background:rgba(255,255,255,0.03); padding:8px 12px; border-radius:999px; font-weight:600 }
+
+    /* CONTACT */
+    .contact a{ color:var(--accent); text-decoration:none; font-weight:700 }
+
+    /* FOOTER */
+    footer{
+      margin-top:40px;
+      padding:30px 20px;
+      text-align:center;
+      color:#bcd7ff;
+      opacity:0.9;
+    }
+
+    /* responsive */
+    @media (max-width:920px){
+      .hero-inner{ grid-template-columns: 1fr; gap:18px; }
+      .job{ grid-template-columns:1fr; }
+      .nav{ right:10px; top:8px }
+      .profile img{ width:100%; height:360px }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="#tentang">Tentang</a>
+    <a href="#pengalaman">Pengalaman</a>
+    <a href="#keahlian">Keahlian</a>
+    <a href="#organisasi">Organisasi</a>
+    <a href="#prestasi">Prestasi</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div class="profile card" aria-hidden="false">
+        <!-- ganti nama file foto jika perlu -->
+        <img src="foto-profil.jpg" alt="Foto Muhammad Real Nuranri">
+        <div class="tag">Al / Kang Al — Penghulu Ahli Pertama, Kementerian Agama</div>
+      </div>
+
+      <div class="bio">
+        <h1>Muhammad Real Nuranri, S.Sos</h1>
+        <div class="sub">Penghulu Ahli Pertama — Kementerian Agama (Penghulu termuda di Indonesia)</div>
+        <p class="lead">
+          Lahir di Bandung, 17 Desember 2001. Lulusan Universitas Islam Negeri Sunan Gunung Djati Bandung — Jurusan Pengembangan Masyarakat Islam (S.Sos).
+          Perjalanan profesional saya melintasi layanan publik, pemberdayaan masyarakat, pendidikan, hingga kebugaran — semuanya memperkaya kemampuan saya dalam membaca manusia, mengelola data sosial, dan memimpin perubahan.
+        </p>
+        <div class="motto">“Ramah bukan berarti takut, tunduk bukan berarti takluk.”</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <!-- TENTANG -->
+    <section id="tentang" class="card" aria-labelledby="tentang-h">
+      <h2 id="tentang-h">Tentang Saya</h2>
+      <p class="lead">
+        Saya adalah Muhammad Real Nuranri (dipanggil Al). Berakar dari pendidikan formal di SD Taruna Karya 3 → MTs Al Fadlyyah Tasikmalaya → MAN 2 Kota Bandung → dan UIN Sunan Gunung Djati Bandung (S1 Pengembangan Masyarakat Islam). 
+        Prinsip saya memadukan rasionalitas dan kepemimpinan sosial: memimpin dengan analisis, berbicara dengan dampak, dan bertindak tanpa rasa takut.
+      </p>
+    </section>
+
+    <!-- PENGALAMAN -->
+    <section id="pengalaman" class="card" aria-labelledby="pengalaman-h">
+      <h2 id="pengalaman-h">Pengalaman Kerja</h2>
+      <div class="timeline">
+
+        <div class="job">
+          <div>
+            <h3>PPN Ahli Pertama — Kementerian Agama Republik Indonesia</h3>
+            <p>Okt 2024 – Sekarang · Lokasi penugasan: (Kota Bima / Lombok Tengah / sesuai SK)</p>
+            <p>
+              Bertugas dalam pelayanan publik di bidang keagamaan dan sosial kemasyarakatan: melaksanakan program pelayanan keagamaan, edukasi sosial, pembinaan masyarakat, memberikan bimbingan administratif & teknis, serta menyusun laporan, dokumentasi, dan evaluasi program secara berkala untuk mendukung efektivitas pelayanan publik.
+            </p>
+          </div>
+          <div class="meta">Okt 2024 – Sekarang</div>
+        </div>
+
+        <div class="job">
+          <div>
+            <h3>Personal Trainer — Goceng GYM</h3>
+            <p>Jan 2023 – Apr 2025 · Bandung</p>
+            <p>
+              Membimbing dan memotivasi klien mencapai tujuan kebugaran melalui program personal terstruktur; melakukan evaluasi progres, melatih kardio, kekuatan, fleksibilitas, dan memberikan edukasi teknik latihan serta nutrisi dasar.
+            </p>
+          </div>
+          <div class="meta">Jan 2023 – Apr 2025</div>
+        </div>
+
+        <div class="job">
+          <div>
+            <h3>Human Resource Admin — Ponyo Resto & Wedding</h3>
+            <p>Mei 2024 – Okt 2024 · Bandung</p>
+            <p>
+              Mengelola administrasi kepegawaian: absensi, cuti, kontrak; memproses payroll, tunjangan, potongan; memastikan kepatuhan ketenagakerjaan, BPJS, perpajakan; mendukung rekrutmen, onboarding, dan administrasi pelatihan internal.
+            </p>
+          </div>
+          <div class="meta">Mei 2024 – Okt 2024</div>
+        </div>
+
+        <div class="job">
+          <div>
+            <h3>Education Professional — PT Pupuk Kujang Cikampek</h3>
+            <p>Jan 2024 – Apr 2024 · Karawang</p>
+            <p>
+              Mendampingi program pengembangan SDM: coaching, mentoring, menyusun materi pelatihan dan sesi mentoring relevan dengan kebutuhan industri dan peserta magang.
+            </p>
+          </div>
+          <div class="meta">Jan 2024 – Apr 2024</div>
+        </div>
+
+        <div class="job">
+          <div>
+            <h3>Livelihood Recovery & Community Empowerment Specialist — Proyek Kemanusiaan</h3>
+            <p>Sep 2023 – Des 2023 · Cianjur</p>
+            <p>
+              Fokus pada pemulihan pasca gempa: pemberdayaan ekonomi melalui budidaya lele, mendampingi kelompok usaha mikro, merancang pelatihan teknis, dan melakukan monitoring & evaluasi program.
+            </p>
+          </div>
+          <div class="meta">Sep 2023 – Des 2023</div>
+        </div>
+
+        <div class="job">
+          <div>
+            <h3>Sustainable Agriculture & Community Development Manager — Community Development</h3>
+            <p>Mei 2023 – Agu 2023 · Garut</p>
+            <p>
+              Merancang program pemberdayaan pertanian berkelanjutan, melatih petani, menciptakan alternatif ramah lingkungan untuk mengatasi kelangkaan pupuk kimia, dan memperkuat kapasitas lokal.
+            </p>
+          </div>
+          <div class="meta">Mei 2023 – Agu 2023</div>
+        </div>
+
+        <div class="job">
+          <div>
+            <h3>Social Services Case Manager — Dinas Sosial Jawa Barat</h3>
+            <p>Mar 2023 – Apr 2023 · Cimahi</p>
+            <p>
+              Mendampingi layanan sosial individu/keluarga: asesmen kasus sosial (kemiskinan, kekerasan, penyalahgunaan), konseling, dan merancang program pemulihan serta pemberdayaan.
+            </p>
+          </div>
+          <div class="meta">Mar 2023 – Apr 2023</div>
+        </div>
+
+        <div class="job">
+          <div>
+            <h3>Social Program Data Management Analyst — Dinas Sosial Kota Bandung</h3>
+            <p>Agu 2022 – Feb 2023 · Bandung</p>
+            <p>
+              Mengelola data penerima bantuan sosial (DTKS), memverifikasi, memperbarui data, serta menyusun sistem informasi untuk memastikan distribusi bantuan tepat sasaran dan transparan.
+            </p>
+          </div>
+          <div class="meta">Agu 2022 – Feb 2023</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section id="keahlian" class="card" aria-labelledby="keahlian-h">
+      <h2 id="keahlian-h">Keahlian — Ringkas & Mendalam</h2>
+
+      <p class="lead"><strong>IQ:</strong> 133 · <strong>TOEFL:</strong> 495</p>
+
+      <div>
+        <h3 style="margin-top:6px; color:#dbefff">Bahasa & Komunikasi</h3>
+        <p>
+          Fasih berbahasa Inggris (TOEFL 495). Kemampuan retorika teruji lewat prestasi <em>Juara 1 Pidato 6 Bahasa</em> tingkat Kabupaten Tasikmalaya. Mampu menyusun argumen persuasif dalam forum resmi maupun publik.
+        </p>
+
+        <h3 style="margin-top:10px; color:#dbefff">Psikologi Sosial & Pengaruh</h3>
+        <p>
+          Ahli dalam membaca pola perilaku dan "membaca pikiran" lawan bicara; mahir memengaruhi psikologis individu dan kelompok melalui teknik verbal & non-verbal; terampil mengendalikan dinamika sosial untuk mencapai tujuan strategis.
+        </p>
+
+        <h3 style="margin-top:10px; color:#dbefff">Strategi, Stoicism & Keberanian</h3>
+        <p>
+          Menerapkan stoicism tingkat tinggi: tenang di bawah tekanan, rasional dalam pengambilan keputusan, dan memegang prinsip bahwa <strong>tidak ada satu hal pun yang ditakuti</strong>. Keberanian ini berpadu dengan perencanaan strategis.
+        </p>
+
+        <h3 style="margin-top:10px; color:#dbefff">Teknologi & Analisis Data</h3>
+        <p>
+          Mahir memanfaatkan Artificial Intelligence untuk analisis sosial, mengelola dan memanipulasi data untuk perencanaan program, serta menggunakan pendekatan digital untuk meningkatkan efektivitas intervensi.
+        </p>
+
+        <h3 style="margin-top:10px; color:#dbefff">Bela Diri & Disiplin</h3>
+        <p>
+          Ahli dalam Tarung Derajat & Taekwondo — prestasi di tingkat provinsi dan nasional. Disiplin bela diri memperkuat kontrol diri, konsentrasi, dan ketahanan mental.
+        </p>
+
+        <div class="skills" aria-hidden="false" style="margin-top:12px">
+          <span class="skill">Psikologi Sosial</span>
+          <span class="skill">Komunikasi Persuasif</span>
+          <span class="skill">Analisis Data & AI</span>
+          <span class="skill">Strategi & Keputusan</span>
+          <span class="skill">Bela Diri (Tarung Derajat / Taekwondo)</span>
+          <span class="skill">Penyamaran & Investigasi Ringkas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORGANISASI -->
+    <section id="organisasi" class="card" aria-labelledby="org-h">
+      <h2 id="org-h">Organisasi & Kepemimpinan</h2>
+      <p>
+        Aktif memimpin dan berkontribusi di berbagai organisasi; pengalaman kepemimpinan ini memperkuat kemampuan manajerial dan jaringan sosial.
+      </p>
+      <div class="list-inline" style="margin-top:10px">
+        <span class="pill">Ketua Umum Youth Evolved Kota Bandung</span>
+        <span class="pill">Ketua UINESport</span>
+        <span class="pill">Bidang PAO — Organisasi Santri Alhidayah</span>
+        <span class="pill">Komdis — Community Development</span>
+        <span class="pill">Kabid Syiar — Forum Remaja Islam MAN 2 Bandung</span>
+        <span class="pill">Departemen Humas — BEM</span>
+      </div>
+    </section>
+
+    <!-- PRESTASI -->
+    <section id="prestasi" class="card" aria-labelledby="prestasi-h">
+      <h2 id="prestasi-h">Prestasi</h2>
+      <ul style="margin:10px 0 0 16px; color:#dbefff;">
+        <li>Juara 3 Seni Gerak Tarung Derajat — Tasikmalaya</li>
+        <li>Juara 1 Pidato 6 Bahasa — <strong>Kabupaten Tasikmalaya</strong></li>
+        <li>Juara 2 ITN Open Taekwondo — Jawa Barat</li>
+        <li>Juara 2 Kejurnas Tarung Derajat — 2019</li>
+      </ul>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="card" aria-labelledby="kontak-h">
+      <h2 id="kontak-h">Kontak</h2>
+      <p class="lead">
+        Domisili: Kecamatan Rasanae Barat, Kota Bima<br>
+        Email: <a class="contact" href="mailto:muhammadreal017@gmail.com">muhammadreal017@gmail.com</a><br>
+        Instagram: <a class="contact" href="https://instagram.com/vasilachilles" target="_blank">@vasilachilles</a>
+      </p>
+      <p style="margin-top:8px; color:#cfe7ff"><strong>Catatan pribadi:</strong> Tidak ada satu hal pun yang saya takuti.</p>
+    </section>
+
+    <footer>
+      &copy; <span id="year"></span> Muhammad Real Nuranri — Semua hak dilindungi.
+    </footer>
+  </main>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // optional: highlight active nav (simple)
+    const navLinks = document.querySelectorAll('.nav a');
+    function onScroll(){
+      const sections = ['tentang','pengalaman','keahlian','organisasi','prestasi','kontak'];
+      let pos = window.scrollY + window.innerHeight/3;
+      for(let id of sections){
+        const el = document.getElementById(id);
+        if(!el) continue;
+        const top = el.offsetTop;
+        const bottom = top + el.offsetHeight;
+        const link = document.querySelector('.nav a[href="#'+id+'"]');
+        if(pos >= top && pos < bottom){
+          link.style.background = 'rgba(255,157,28,0.12)';
+          link.style.color = '#ffb86b';
+        } else {
+          link.style.background = 'transparent';
+          link.style.color = '';
+        }
+      }
+    }
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+  </script>
+
+</body>
+</html>
